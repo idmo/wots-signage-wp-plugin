@@ -69,16 +69,39 @@ export function PanelBackground( {
 	);
 }
 
+type BackgroundDesign = {
+	design?: { background: string; dim: number; image_only?: boolean };
+} | null;
+
 /** The template's per-item background image and dim, if it has one. */
 export function itemBackground(
-	template: { design?: { background: string; dim: number } } | null,
+	template: BackgroundDesign,
 	fields: Record< string, unknown > | undefined
 ): { image: ImageAsset | null; dim: number } {
 	const key = template?.design?.background;
 	const image = key ? ( fields?.[ key ] as ImageAsset | null ) : null;
-	return image?.url
-		? { image, dim: template?.design?.dim ?? 0 }
-		: { image: null, dim: 0 };
+	if ( ! image?.url ) {
+		return { image: null, dim: 0 };
+	}
+	return {
+		image,
+		dim: template?.design?.image_only ? 0 : ( template?.design?.dim ?? 0 ),
+	};
+}
+
+/**
+ * An "image only" template shows just the item's background image, with no
+ * panel. Items without that image still get the normal panel so the slide
+ * isn't empty.
+ */
+export function isImageOnly(
+	template: BackgroundDesign,
+	fields: Record< string, unknown > | undefined
+): boolean {
+	return (
+		!! template?.design?.image_only &&
+		!! itemBackground( template, fields ).image
+	);
 }
 
 /**

@@ -15,7 +15,8 @@ defined( 'ABSPATH' ) || exit;
  *   _design       JSON { col, row, background, dim } — region sizes (percent
  *                 of the width/height given to the first column/row), an
  *                 image element shown full-screen behind the panel, and how
- *                 much to darken it; inset (panel padding, px), gap (space
+ *                 much to darken it; image_only (just that image, no
+ *                 panel); inset (panel padding, px), gap (space
  *                 between zones, px), fill (panel fills the screen); and for
  *                 the custom layout, rows: [ { h, cols: [ w, … ] }, … ] in
  *                 percent, with zones named r{row}c{col}.
@@ -102,6 +103,7 @@ final class Templates {
 		'row'        => 50,
 		'background' => '',
 		'dim'        => 30,
+		'image_only' => false,
 	);
 
 	/**
@@ -120,6 +122,8 @@ final class Templates {
 			'row'        => $clamp( $design['row'] ?? null, 15, 85, 50 ),
 			'background' => sanitize_key( (string) ( $design['background'] ?? '' ) ),
 			'dim'        => $clamp( $design['dim'] ?? null, 0, 90, 30 ),
+			// Show only the background image: no panel, no darkening.
+			'image_only' => ! empty( $design['image_only'] ),
 			'inset'      => $clamp( $design['inset'] ?? null, 0, 160, 48 ),
 			'gap'        => $clamp( $design['gap'] ?? null, 0, 120, 32 ),
 			'fill'       => ! empty( $design['fill'] ),

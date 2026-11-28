@@ -10,7 +10,7 @@ import {
 	ReadersList,
 } from './Builtins';
 import { FollowerCard, InstagramCard, InstagramList } from './Instagram';
-import { PanelBox } from './Panel';
+import { PanelBox, isImageOnly } from './Panel';
 import { TemplateSlide } from './TemplateSlide';
 import type { Fields, SlideItem } from './types';
 
@@ -67,6 +67,9 @@ export function SlideContent( {
 	}
 
 	if ( item.template ) {
+		if ( isImageOnly( item.template, item.fields ) ) {
+			return null;
+		}
 		return (
 			<PanelBox
 				panel={ item.panel }

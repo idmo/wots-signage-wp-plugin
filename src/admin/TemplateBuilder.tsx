@@ -35,7 +35,12 @@ import {
 	useRef,
 	useState,
 } from '@wordpress/element';
-import { PanelBackground, PanelBox, itemBackground } from '../shared/Panel';
+import {
+	PanelBackground,
+	PanelBox,
+	isImageOnly,
+	itemBackground,
+} from '../shared/Panel';
 import { Stage } from '../shared/Stage';
 import { TemplateSlide } from '../shared/TemplateSlide';
 import {
@@ -559,6 +564,21 @@ export function TemplateBuilder( {
 						onChange={ ( v ) => updateDesign( { background: v } ) }
 					/>
 					{ design.background && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label="Image only"
+							help={
+								design.image_only
+									? 'Just the image, full screen: no panel, no darkening. Elements placed in the zones are ignored, except on items without an image.'
+									: 'Turn on to show only the image, with no panel or text.'
+							}
+							checked={ !! design.image_only }
+							onChange={ ( v ) =>
+								updateDesign( { image_only: v } )
+							}
+						/>
+					) }
+					{ design.background && ! design.image_only && (
 						<RangeControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
@@ -1476,23 +1496,25 @@ function TemplatePreview( {
 							image={ bg.image }
 							dim={ bg.dim }
 						/>
-						<PanelBox
-							panel={
-								bg.image ? { ...panel, opacity: 55 } : panel
-							}
-							wide
-							contentKey="preview"
-							design={ design }
-						>
-							<TemplateSlide
-								template={ template }
-								fields={ {
-									block_name: 'Block Name',
-									...item.fields,
-								} }
-								elementTypes={ types }
-							/>
-						</PanelBox>
+						{ ! isImageOnly( template, item.fields ) && (
+							<PanelBox
+								panel={
+									bg.image ? { ...panel, opacity: 55 } : panel
+								}
+								wide
+								contentKey="preview"
+								design={ design }
+							>
+								<TemplateSlide
+									template={ template }
+									fields={ {
+										block_name: 'Block Name',
+										...item.fields,
+									} }
+									elementTypes={ types }
+								/>
+							</PanelBox>
+						) }
 					</Stage>
 				) : (
 					<div className="wots-tpl-preview__empty">

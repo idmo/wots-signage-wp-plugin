@@ -91,6 +91,8 @@ export interface TemplateDesign {
 	background: string;
 	/** 0–90: how much to darken that background. */
 	dim: number;
+	/** Show only that background image: no panel, no darkening. */
+	image_only: boolean;
 	/** Panel padding in stage px (horizontal is ⅓ more). 0 = edge to edge. */
 	inset: number;
 	/** Space between zones, stage px. */
@@ -113,6 +115,7 @@ export const DEFAULT_DESIGN: TemplateDesign = {
 	row: 50,
 	background: '',
 	dim: 30,
+	image_only: false,
 	inset: 48,
 	gap: 32,
 	fill: false,
